@@ -35,7 +35,6 @@ def get_data(split):
     data = json.load(open(PATH))
     goals, searches = [], []
     for goal, search_list in data.items():
-        goal = process_goal(goal)
         for search in search_list:
             search = process_str(search)
             goals.append(goal)
@@ -45,7 +44,7 @@ def get_data(split):
     human_goals = json.load(open(HUMAN_GOAL_PATH, 'r'))
     goal_range = range(len(human_goals))
     if split == 'train':
-        goal_range = range(500, len(human_goals))
+        goal_range = range(1500, len(human_goals))
     elif split == 'validation':
         goal_range = range(500, 1500)
     elif split == 'test':
@@ -63,8 +62,9 @@ def get_data(split):
     
     goals_, searches_ = [], []
     for goal, search in zip(goals, searches):
+        # Match the original key before process_goal strips trailing spaces.
         if goal in human_goals and human_goals.index(goal) in goal_range:
-            goals_.append(goal)
+            goals_.append(process_goal(goal))
             searches_.append(search)
     return goals_, searches_
 
